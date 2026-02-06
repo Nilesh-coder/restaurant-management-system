@@ -12,13 +12,13 @@ def reservation_page():
         guests=int(request.form.get('number_of_guests'))
         date=request.form.get('date')
         time=request.form.get('time')
-        cursor.execute("INSERT INTO reservations_demo (customer_id, table_number, guests, reservation_date, reservation_time) VALUES (%s, %s, %s, %s, %s)", (customer_id, table_number, guests, date, time))
+        cursor.execute("INSERT INTO reservations (customer_id, table_number, guests, reservation_date, reservation_time) VALUES (%s, %s, %s, %s, %s)", (customer_id, table_number, guests, date, time))
         db.commit()
         return redirect(url_for('reservation.show_reserved_tables'))
     return render_template("reservation.html")
 
 @reservation_bp.route('/tables_reserved')
 def show_reserved_tables():
-    cursor.execute("SELECT * FROM reservations_demo")
+    cursor.execute("SELECT * FROM reservations")
     reservations = cursor.fetchall()
     return render_template("reserved_tables.html", reservations=reservations)

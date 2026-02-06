@@ -1,5 +1,6 @@
 import mysql.connector
 from config import Config
+import os
 
 # Establish database connection
 db = mysql.connector.connect(
@@ -27,31 +28,32 @@ cursor = db.cursor(dictionary=True)
 
 # Creating tables
 
-# employees_demo Table
+# employees Table
 cursor.execute("""                                  
-    CREATE TABLE IF NOT EXISTS employees_demo (
+    CREATE TABLE IF NOT EXISTS employees (
         emp_id SMALLINT AUTO_INCREMENT PRIMARY KEY, 
         emp_name VARCHAR(100), 
         emp_role VARCHAR(50), 
         emp_salary DECIMAL(10,2),
-        emp_phone INT,
+        emp_phone VARCHAR(15),
         emp_address TEXT
     )
 """)
 
 
-# customers_demo Table
+# customers Table
 cursor.execute("""
-    CREATE TABLE IF NOT EXISTS customers_demo (
+    CREATE TABLE IF NOT EXISTS customers (
         cust_id SMALLINT AUTO_INCREMENT PRIMARY KEY, 
         cust_name VARCHAR(100), 
-        cust_phone INT, 
+        cust_phone VARCHAR(15), 
         cust_address TEXT
     )
 """)
 
+# orders Table
 cursor.execute("""
-    CREATE TABLE IF NOT EXISTS orders_demo (
+    CREATE TABLE IF NOT EXISTS orders(
         order_id SMALLINT AUTO_INCREMENT PRIMARY KEY, 
         customer_id SMALLINT, 
         employee_id SMALLINT, 
@@ -62,9 +64,9 @@ cursor.execute("""
 """)
 
 # inventory_demo Table
-# cursor.execute("TRUNCATE TABLE inventory_demo")
+# cursor.execute("TRUNCATE TABLE inventory")
 cursor.execute("""
-    CREATE TABLE IF NOT EXISTS inventory_demo (
+    CREATE TABLE IF NOT EXISTS inventory (
         item_id SMALLINT AUTO_INCREMENT PRIMARY KEY, 
         item_name VARCHAR(100), 
         quantity INT, 
@@ -72,9 +74,9 @@ cursor.execute("""
     )
 """)
 
-# reservations_demo Table
+# reservations Table
 cursor.execute("""
-    CREATE TABLE IF NOT EXISTS reservations_demo (
+    CREATE TABLE IF NOT EXISTS reservations (
         reservation_id SMALLINT AUTO_INCREMENT PRIMARY KEY, 
         customer_id SMALLINT, 
         table_number SMALLINT, 
@@ -85,9 +87,9 @@ cursor.execute("""
     )
 """)
 
-# attendance_demo Table
+# attendance Table
 cursor.execute("""
-    CREATE TABLE IF NOT EXISTS attendance_demo (
+    CREATE TABLE IF NOT EXISTS attendance (
     id INT AUTO_INCREMENT PRIMARY KEY,
     employee_id SMALLINT,
     name VARCHAR(100) NOT NULL,

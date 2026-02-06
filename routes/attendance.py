@@ -11,11 +11,11 @@ def mark_attendance():
     if request.method == 'POST':
         employee_id = int(request.form['employee_id'])
 
-        cursor.execute("SELECT emp_name FROM employees_demo WHERE emp_id = %s", (employee_id,))
+        cursor.execute("SELECT emp_name FROM employees WHERE emp_id = %s", (employee_id,))
         employee_name = cursor.fetchone()
         print(employee_name)
         if employee_name:
-            query = "INSERT INTO attendance_demo (employee_id, name, date_time) VALUES (%s, %s, %s)"
+            query = "INSERT INTO attendance (employee_id, name, date_time) VALUES (%s, %s, %s)"
             values = (employee_id, employee_name["emp_name"], datetime.now())
             cursor.execute(query, values)
             db.commit()
@@ -24,7 +24,7 @@ def mark_attendance():
 
 @attendance_bp.route('/attendance_records')
 def view_attendance():
-    cursor.execute("SELECT * FROM attendance_demo ORDER BY date_time DESC")
+    cursor.execute("SELECT * FROM attendance ORDER BY date_time DESC")
     records = cursor.fetchall()
 
     return render_template('attendance.html', records=records)

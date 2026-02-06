@@ -13,14 +13,14 @@ def inventory_page():
         unit = request.form['unit'].strip().capitalize()
 
         # Check if the item already exists
-        cursor.execute("SELECT quantity FROM inventory_demo WHERE item_name = %s", (name,))
+        cursor.execute("SELECT quantity FROM inventory WHERE item_name = %s", (name,))
         existing_item = cursor.fetchone()
 
         if existing_item:
             new_quantity = existing_item["quantity"] + quantity
-            cursor.execute("UPDATE inventory_demo SET quantity = %s WHERE item_name = %s", (new_quantity, name))
+            cursor.execute("UPDATE inventory SET quantity = %s WHERE item_name = %s", (new_quantity, name))
         else:
-            cursor.execute("INSERT INTO inventory_demo (item_name, quantity, unit) VALUES (%s, %s, %s)", (name, quantity, unit))
+            cursor.execute("INSERT INTO inventory (item_name, quantity, unit) VALUES (%s, %s, %s)", (name, quantity, unit))
 
         db.commit()
         return redirect(url_for('inventory.view_inventory'))
@@ -30,7 +30,7 @@ def inventory_page():
 # View Inventory Items
 @inventory_bp.route('/inventory_list')
 def view_inventory():
-    cursor.execute("SELECT * FROM inventory_demo")
+    cursor.execute("SELECT * FROM inventory")
     stocks = cursor.fetchall()
     return render_template("inventory_list.html", stocks=stocks)
 
@@ -41,7 +41,7 @@ def use_inventory():
     used_quantity = int(request.form['quantity'])
 
     # Check if the item exists
-    cursor.execute("SELECT quantity FROM inventory_demo WHERE item_name = %s", (name,))
+    cursor.execute("SELECT quantity FROM inventory WHERE item_name = %s", (name,))
     existing_item = cursor.fetchone()
 
     if existing_item:
@@ -53,9 +53,9 @@ def use_inventory():
         new_quantity = current_quantity - used_quantity
 
         if new_quantity > 0:
-            cursor.execute("UPDATE inventory_demo SET quantity = %s WHERE item_name = %s", (new_quantity, name))
+            cursor.execute("UPDATE inventory SET quantity = %s WHERE item_name = %s", (new_quantity, name))
         else:
-            cursor.execute("DELETE FROM inventory_demo WHERE item_name = %s", (name,))  # Remove if zero
+            cursor.execute("DELETE FROM inventory WHERE item_name = %s", (name,))  # Remove if zero
 
         db.commit()
         return redirect(url_for('inventory.view_inventory'))
@@ -66,6 +66,6 @@ def use_inventory():
 @inventory_bp.route('/delete_inventory/<string:name>')
 def delete_inventory(name):
     name = name.strip().capitalize()
-    cursor.execute("DELETE FROM inventory_demo WHERE item_name = %s", (name,))
+    cursor.execute("DELETE FROM inventory WHERE item_name = %s", (name,))
     db.commit()
     return redirect(url_for('inventory.view_inventory')) 
