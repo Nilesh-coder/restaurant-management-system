@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}
+   Table Booking
+ {% endblock %}
+
+{% block body %}
+<h1>Table Book</h1>
+<br>
+
+<h4>Reserve New Table</h4>
+    <form action='/reserve_table' method="POST">
+        <input type="text" name="customer_id" placeholder="customer_id" required>
+        <input type="number" name="number_of_guests" placeholder="Guests" min="1" required>
+        <input type="date" name="date" required>
+        <input type="time" name="time" required>
+        <input type="number" name="table_number" placeholder="table_number" min="1" required>
+        <button type="submit">book table</button>
+    </form>
+    <br>
+  
+    <button onclick="window.location.href='{{ url_for('menu.menu_page') }}'">View Menu</button>
+<br><br>
+{% endblock %}

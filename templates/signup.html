@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %} sign up {% endblock %}
+
+{% block body %}
+
+<div class="signupbox">
+    <h2 style="color: aliceblue;">Create your account</h2>
+    <br>
+    <form action="{{url_for('signup.customer_signup_page')}}" method="post">
+
+        <input type="text" placeholder="first name" name="first name" required>
+        <br>
+        <br>
+        <input type="text" placeholder="second name" name="second name" required>
+        <br>
+        <br>
+        <input type="text" placeholder="email" name="email" required>
+        <br>
+        <br>
+        <input type="password" placeholder="password" name="password" required>
+        <br>
+        <br>
+        <button style="background-color: green;" type="submit">signup</button>
+        <br>
+        <br>
+        <br>
+        <h5>Already have an account?  <button style="background-color: green;" onclick="window.location.href='/login'">login</button></h5>
+
+    </form>
+
+</div>
+
+{% if signup %}
+   <p style="color:red;">{{ error_message }}</p>
+{% endif %}
+
+<!-- <script>
+    function signupbox() {
+        alert("you have successfully created your account");
+    }
+</script> -->
+
+<!-- <h2>Registered Customer signup</h2>
+<ul>
+    {% for customersignup in signup %}
+        <li><i>first name: {{ customersignup.firstname }} -second name: {{ customersignup.secondname }}-email: {{customersignup.email}}-password:{{customersignup.password}} signup successfully.</i></li>
+    {% endfor %}
+</ul> -->
+
+<style>
+    .signupbox{
+        /* width:300px; */
+        /* height:200px; */
+        padding-right: 100px;
+        padding-left: 100px;
+        padding-bottom: 200px;
+        padding-top:50px;
+        text-align:center;
+        border-radius:10px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        background-color: rgb(200, 104, 104);
+    }
+</style>
+
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %} Show Inventory {% endblock %}
+
+{% block body %}
+    <div class="container mt-4">
+        <h2 class="text-center mb-4">Items in Inventory</h2>
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped text-center">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Item ID</th>
+                        <th>Name</th>
+                        <th>Quantity</th>
+                        <th>Unit</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in stocks %}
+                        <tr>
+                            <td>{{ item.item_id }}</td>
+                            <td>{{ item.item_name }}</td>
+                            <td>{{ item.quantity }}</td>
+                            <td>{{ item.unit }}</td>
+                            <td>
+                                <a href="{{ url_for('inventory.delete_inventory', name=item.item_name) }}"
+                                onclick="return confirmDelete('{{ item.item_name }}')">
+                                    🗑️ Delete
+                                </a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <br></br>
+    <h3>Use Inventory Item</h3>
+    <form action="{{ url_for('inventory.use_inventory') }}" method="POST">
+        <input type="text" name="name" placeholder="Item Name" required>
+        <input type="number" name="quantity" placeholder="Quantity Used" required>
+    <button type="submit">Use Item</button>
+    </form>
+
+    <script>
+        function confirmDelete(itemName) {
+            return confirm(`Are you sure you want to delete "${itemName}"?`);
+        }
+    </script>
+{% endblock %}
+

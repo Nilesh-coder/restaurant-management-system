@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %} Login {% endblock %}
+
+{% block body %}
+
+<div class="loginbox">
+    <h2 style="color: aliceblue;">Customer login</h2>
+    <br>
+    <form action="{{url_for('login.customer_login_page')}}" method="post">
+        <div class="textbox">
+            <input type="text" placeholder="username" name="username" required>
+        </div>
+        <br>
+        <div class="textbox">
+            <input type="password" placeholder="password" name="password" required>
+        </div>
+        <br>
+        <button style="background-color: green;" type="submit">login</button>
+        <br>
+        <br>
+        <br>
+        <h5>Don't have an account?  <button style="background-color: green;" onclick="window.location.href='/signup'">signup</button></h5>
+
+    </form>
+</div>
+<br> 
+{% if login %}
+   <p style="color:red;">{{ error_message }}</p>
+{% endif %}
+
+<!-- <script>
+    function loginbox() {
+        alert("you have successfully created your account");
+    }
+</script> -->
+
+
+
+<!-- <h2>Registered Customer login</h2>
+<ul>
+    {% for customerlogin in login %}
+        <li><i>username: {{ customerlogin.username }} -password: {{ customerlogin.password }}  login successfully.</i></li>
+    {% endfor %}
+</ul> -->
+
+<style>
+    .loginbox{
+        /* width:300px; */
+        /* height:200px; */
+        padding-right: 100px;
+        padding-left: 100px;
+        padding-bottom: 200px;
+        padding-top:50px;
+        text-align:center;
+        border-radius:10px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        background-color: rgb(200, 104, 104);
+    }
+</style>
+
+{% endblock %}

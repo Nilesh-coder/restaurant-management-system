@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %} Show Reserved Tables {% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <h2 class="text-center mb-4">Reserved Tables</h2>
+    
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped table-hover text-center">
+            <thead class="table-dark">
+                <tr>
+                    <th>Customer ID</th>
+                    <th>Table No.</th>
+                    <th>Guests</th>
+                    <th>Reservation Date</th>
+                    <th>Reservation Time</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for reservation in reservations %}
+                    <tr>
+                        <td>{{ reservation.customer_id }}</td>
+                        <td>{{ reservation.table_number }}</td>
+                        <td>{{ reservation.guests }}</td>
+                        <td>{{ reservation.reservation_date}}</td>
+                        <td>{{ reservation.reservation_time }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

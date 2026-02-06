@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %} Complaints {% endblock %}
+
+{% block body %}
+<h1>Complaint Section</h1>
+<br>
+    {% if message %}
+        <p>{{ message }}</p>
+    {% endif %}
+<form action="{{ url_for('complaints_page') }}" method="POST">
+<textarea name="explain" id="explain" cols="40" rows="5" placeholder="Enter your complaint" required></textarea>
+<br><br>
+    <input type="text" name="Employee Id" placeholder="Employee Id" required>
+    <button type="submit">Submit Complaint</button>
+</form>
+{% endblock %}
+
